@@ -164,7 +164,7 @@ class FusionServiceProvider extends ServiceProvider
         $this->app->instance('addons.manifest', new Manifest(
             new Filesystem(),
             $this->app->basePath(),
-            $this->app->bootstrapPath().'/cache/addons.php'
+            dirname($this->app->getCachedPackagesPath()).'/addons.php'
         ));
     }
 

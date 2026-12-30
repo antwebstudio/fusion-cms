@@ -6,6 +6,7 @@ use Fusion\Concerns\HasBlueprint;
 use Fusion\Concerns\HasBuilder;
 use Fusion\Contracts\Structure;
 use Fusion\Database\Eloquent\Model;
+use Fusion\Services\Builders\GeneratedModels;
 use Illuminate\Support\Str;
 
 class Setting extends Model implements Structure
@@ -39,7 +40,7 @@ class Setting extends Model implements Structure
     public function settings()
     {
         $name = Str::studly($this->handle);
-        $path = fusion_path("/src/Models/Settings/{$name}.php");
+        $path = GeneratedModels::path("Settings/{$name}.php");
 
         if (!file_exists($path)) {
             $this->getBuilder()->firstOrCreate(['id' => 1, 'setting_id' => $this->id]);

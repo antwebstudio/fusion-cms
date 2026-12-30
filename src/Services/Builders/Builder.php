@@ -66,6 +66,8 @@ abstract class Builder
         $template  =  File::get($this->getStubPath());
         $buildPath = $this->getBuildPath();
 
+        File::ensureDirectoryExists(dirname($buildPath));
+
         // Generate builder class file..
         File::put(
             $buildPath,
@@ -147,7 +149,7 @@ abstract class Builder
      */
     protected function getBuildPath()
     {
-        return fusion_path("/src/Models/{$this->getBuildFolder()}/{$this->getBuildName()}.php");
+        return GeneratedModels::path("{$this->getBuildFolder()}/{$this->getBuildName()}.php");
     }
 
     /**
